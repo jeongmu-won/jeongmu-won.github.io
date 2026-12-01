@@ -1,162 +1,245 @@
 /* =====================================================================
-   원정무 포트폴리오 페이지 내용 파일 (content.js)
-   ---------------------------------------------------------------------
-   이 파일만 고치면 페이지 내용이 바뀝니다. index.html은 건드리지 마세요.
+   포트폴리오 내용 파일 (content.js)
 
-   지킬 규칙은 세 가지뿐이에요.
-   1) 글자는 작은따옴표 ' ' 안에 씁니다.     예) title: '암모니아 파일럿 버너',
-      글 안에 작은따옴표를 쓰고 싶으면 앞에 \ 를 붙이세요.  예) 'Burner\'s design'
-   2) 항목이 끝날 때마다 쉼표(,)를 붙입니다.
-   3) ko = 한국어, en = 영어. 둘 다 채워 주세요.
+   사이트에 보이는 글, 사진, 영상은 전부 이 파일에서 바꿉니다.
+   index.html(틀)은 건드리지 않아도 돼요.
 
-   저장하고 1~2분 뒤 https://jeongmu-won.github.io 에 반영됩니다.
-   페이지가 하얗게 나오거나 빨간 안내가 뜨면, 마지막으로 고친 곳의
-   따옴표나 쉼표가 빠졌는지 확인하세요.
+   고칠 때 지킬 것
+   - 작은따옴표 '...' 안의 글자만 바꾸세요.
+     글 안에 작은따옴표를 쓰려면 \' 처럼 앞에 \ 를 붙이세요.
+   - 항목과 항목 사이의 쉼표(,)를 지우지 마세요.
+   - ko는 한국어, en은 영어 화면에 보이는 글이에요.
+   - [대괄호]로 감싼 글은 화면에서 주황색으로 표시돼요. 아직 채울 곳 표시용이에요.
+   - 사진은 images 폴더, 영상은 videos 폴더에 올리고 파일 이름을 적으면 돼요.
+   - show: false 를 붙이면 그 항목은 화면에서 숨겨져요. true로 바꾸면 다시 보여요.
+   - 저장했는데 화면이 하얗게 나오면 쉼표나 따옴표가 빠진 거예요.
    ===================================================================== */
 
 window.SITE = {
 
-  /* ---------- 1. 기본 정보 ---------- */
+  /* ---------------- 프로필 (홈 왼쪽 카드) ---------------- */
   profile: {
-    email: 'jeongmu@seoultech.ac.kr',
-    phone: '',                    // '연락처 저장' 파일에만 들어가요. 예) '+82-10-1234-5678'
-    photo: 'images/profile.jpg',  // 프로필 사진. 파일이 없으면 자동으로 숨겨져요.
-    ko: {
-      name: '원정무',
-      role: '서울과학기술대학교 미래에너지융합학과 석박사통합과정',
-      lab: 'CFCL 연구실, 지도교수 이민정',
-      intro: '암모니아와 수소를 깨끗하게 태우는 버너를 직접 설계하고, 만들고, 시험합니다.'
-    },
-    en: {
-      name: 'Jeongmu Won',
-      role: 'Ph.D. Student, Department of Future Energy Convergence, Seoul National University of Science and Technology (Seoultech)',
-      lab: 'CFCL, advised by Prof. Minjeong Lee',
-      intro: 'I design, build and test burners that burn ammonia and hydrogen cleanly.'
+    name:   { ko: '원정무', en: 'Jeongmu Won' },
+    role:   { ko: '석박사통합과정', en: 'Integrated M.S.–Ph.D. Student' },
+    school: { ko: '서울과학기술대학교', en: 'Seoul National University of Science and Technology' },
+    dept:   { ko: '미래에너지융합학과', en: 'Dept. of Future Energy Convergence' },
+    lab:    { ko: 'CFCL 연구실', en: 'Carbon-free Combustion Lab (CFCL)' },
+    photo: 'images/profile.jpg',
+    email: '[아이디]@seoultech.ac.kr',           // 메일 아이디 정해지면 바꾸기
+    labSite: 'https://comb.seoultech.ac.kr',
+    links: {                                     // 주소를 넣으면 버튼이 켜져요
+      scholar: '',                               // 예: 'https://scholar.google.com/citations?user=...'
+      orcid: ''                                  // 예: 'https://orcid.org/0000-0000-0000-0000'
     }
   },
 
-  /* ---------- 2. 링크 ----------
-     주소를 넣으면 연락처 칸에 링크가 생기고, '' 로 비워 두면 안 보여요. */
-  links: {
-    linkedin: '',   // 예) 'https://www.linkedin.com/in/jeongmu-won'
-    scholar: '',    // Google Scholar 프로필 주소
-    orcid: ''       // 예) 'https://orcid.org/0000-0000-0000-0000'
-  },
-
-  /* ---------- 3. 섹션 제목과 안내 문구 ---------- */
-  labels: {
-    builds:      { ko: '직접 만든 연소기', en: 'Burners I’ve built' },
-    buildsSub:   { ko: '설계부터 제작, 연소 시험까지 직접 진행한 장치들입니다.', en: 'Hardware I designed, built and tested myself.' },
-    research:    { ko: '연구 주제', en: 'Research' },
-    skills:      { ko: '다루는 장비와 도구', en: 'Equipment and tools' },
-    pubs:        { ko: '논문과 발표', en: 'Publications and talks' },
-    contact:     { ko: '연락처', en: 'Contact' },
-    contactText: { ko: '연구 협력이나 궁금한 점은 메일로 편하게 연락 주세요.', en: 'For collaboration or questions, email is the best way to reach me.' }
-  },
-
-  /* ---------- 4. 직접 만든 연소기 (사진 카드) ----------
-     카드 하나 = 아래의 { ... }, 블록 하나예요.
-     - 추가: 블록 하나를 통째로 복사해서 붙여 넣고 내용만 바꾸세요.
-     - 삭제: 블록을 { 부터 }, 까지 통째로 지우세요.
-     - 순서: 적힌 순서대로 화면에 나와요.
-     - photo: images 폴더에 올린 사진 이름과 글자 하나까지 똑같이 써야 해요.
-              (대문자·소문자, .jpg 와 .jpeg 도 구분해요)
-              사진이 아직 없으면 그 자리에 동심원 마크가 대신 보여요.
-     - tags: 카드 아래 작은 꼬리표. 필요 없으면 tags: [] 로 비워도 돼요. */
-  builds: [
-    {
-      photo: 'images/pilot-burner.jpg',
-      ko: {
-        title: '암모니아 파일럿 버너',
-        text: '점화 전극을 내장한 스월형 파일럿 버너입니다. 보조연료와 예열 없이 암모니아/공기만으로 점화되는 조건을 시험하고 있습니다.',
-        tags: ['NH₃/공기', '스파크 점화', '스월']
-      },
-      en: {
-        title: 'Ammonia pilot burner',
-        text: 'A swirl-type pilot burner with an integrated spark electrode. I am testing when it ignites on NH₃/air alone, without auxiliary fuel or preheating.',
-        tags: ['NH₃/air', 'Spark ignition', 'Swirl']
-      }
-    },
-    {
-      photo: 'images/offgas-burner.jpg',
-      ko: {
-        title: '삼중 동축 접선 버너',
-        text: '암모니아 분해 공정에서 나오는 오프가스를 태우는 버너입니다. CAD 설계부터 시제품 제작, LabVIEW 점화·연료 전환 시퀀스까지 직접 구축했습니다.',
-        tags: ['오프가스', 'LabVIEW', '다단 연소']
-      },
-      en: {
-        title: 'Triple-coaxial tangential burner',
-        text: 'Burns off-gas from an ammonia cracking process. I took it from CAD to prototype and built its LabVIEW ignition and fuel-switching sequence.',
-        tags: ['Off-gas', 'LabVIEW', 'Staged combustion']
-      }
-    },
-    {
-      photo: 'images/aog-burner.jpg',
-      ko: {
-        title: '저NOx AOG 버너',
-        text: '암모니아 분해 반응기용 버너입니다. 3D 프린팅 스월러를 바꿔 끼우며 화염 안정성과 NOx 배출을 평가했습니다.',
-        tags: ['저NOx', '교체형 스월러', 'UV 화염감지']
-      },
-      en: {
-        title: 'Low-NOx AOG burner',
-        text: 'A burner for an ammonia cracking reactor. I swapped 3D-printed swirlers to evaluate flame stability and NOx emissions.',
-        tags: ['Low NOx', 'Swappable swirlers', 'UV flame detection']
-      }
-    },
-    {
-      photo: 'images/nox-rig.jpg',
-      ko: {
-        title: '밀폐형 고온 NOx 평가 장치',
-        text: '수소·암모니아 혼소 화염의 NOx 배출을 암모니아 비율별로 측정하려고 만든 실험 장치입니다.',
-        tags: ['H₂/NH₃ 혼소', '배출가스 분석']
-      },
-      en: {
-        title: 'Enclosed high-temperature NOx rig',
-        text: 'A rig I built to measure NOx from hydrogen/ammonia co-firing flames across ammonia fractions.',
-        tags: ['H₂/NH₃ co-firing', 'Emissions']
-      }
-    },
+  /* ---------------- 학력 ---------------- */
+  education: [
+    { school: { ko: '서울과학기술대학교', en: 'Seoul National University of Science and Technology' },
+      degree: { ko: '미래에너지융합학과 석박사통합과정', en: 'Integrated M.S.–Ph.D., Future Energy Convergence' },
+      period: { ko: '2025.03 – 현재', en: 'Mar 2025 – Present' } },
+    { school: { ko: '서울과학기술대학교', en: 'Seoul National University of Science and Technology' },
+      degree: { ko: '기계자동차공학과 학사', en: 'B.S., Mechanical and Automotive Engineering' },
+      period: { ko: '2018.03 – 2025.02', en: 'Mar 2018 – Feb 2025' } }
   ],
 
-  /* ---------- 5. 연구 주제 ----------
-     블록 하나 = 한 줄. 추가·삭제·순서는 위 카드와 같은 방식이에요. */
+  /* ---------------- 연구 성과 (홈의 논문 · 특허 · 학회 발표 탭) ----------------
+     최신이 위로 오게 적어 주세요.
+     논문 예시:
+       { title: '논문 제목', authors: 'J. Won, ..., M. Lee', venue: '저널 이름, 2027', link: 'https://doi.org/...' },
+     특허 예시:
+       { title: { ko: '특허 이름', en: 'Patent title' }, venue: { ko: '출원번호 10-2027-..., 2027.03', en: 'KR application 10-2027-..., Mar 2027' } },
+  */
+  achievements: {
+    papers: [],
+    patents: [],
+    talks: [
+      { title: { ko: '방전 조건에 따른 암모니아-공기 예혼합 화염의 점화 거동에 대한 실험적 연구',
+                 en: 'Experimental study on the ignition behavior of ammonia–air premixed flames under varying discharge conditions' },
+        venue: { ko: '한국연소학회 추계 학술대회, 2026.11, 구두 발표', en: 'KOSCO Fall Conference, Nov 2026, oral' } },
+      { title: { ko: '잔류 암모니아 농도에 따른 스월 화염의 NOx 배출 특성',
+                 en: 'NOx emission characteristics of swirl flames with varying residual ammonia' },
+        venue: { ko: '한국연소학회 춘계 학술대회, 2026.05, 구두 발표', en: 'KOSCO Spring Conference, May 2026, oral' } }
+    ],
+    empty: {   // 비어 있는 탭을 눌렀을 때 보이는 문구
+      papers:  { ko: '게재되면 이곳에 추가됩니다.', en: 'Papers will be listed here once published.' },
+      patents: { ko: '출원되면 이곳에 추가됩니다.', en: 'Patents will be listed here once filed.' }
+    }
+  },
+
+  /* ---------------- 연구 ----------------
+     순서대로 연구 페이지 버튼과 홈의 '대표 연구'에 나와요.
+
+     media(사진·영상) 적는 법
+     - [ ] 한 묶음이 한 줄이에요. 한 줄 안에 넣은 사진·영상은 높이가 같게 나란히 놓여요.
+     - 사진: { img: 'images/파일.jpg', cap: { ko: '설명', en: 'Caption' } }
+     - 영상: { video: 'videos/파일.mp4', poster: 'images/첫화면.jpg', cap: { ... } }
+     - ratio(가로/세로)는 적지 않아도 돼요. 적으면 불러오는 동안 화면이 덜 흔들려요.
+
+     sections를 쓰면 한 연구 안을 여러 덩어리로 나눌 수 있어요 (NCC 과제 참고).
+  */
   research: [
     {
-      ko: { title: '암모니아·수소 저NOx 버너', text: '탄소 없는 연료를 안정적으로, NOx는 적게 태우는 버너 설계와 제작' },
-      en: { title: 'Low-NOx burners for ammonia and hydrogen', text: 'Designing and building burners that burn carbon-free fuels stably with little NOx' }
+      id: 'coaxial',
+      thumb: 'images/thumb-coaxial.jpg',
+      tab:   { ko: '암모니아 동축 버너', en: 'Ammonia coaxial burner' },
+      title: { ko: '암모니아 화염으로 다른 연료를 점화하는 동축 버너', en: 'A coaxial burner whose ammonia flame lights other fuels' },
+      points: {
+        ko: ['삼중관 동축 접선 버너 설계와 시제품 제작',
+             '중심관의 상온·상압 암모니아 화염으로 2차관 프로판 점화',
+             '프로판 유량이 변해도 화염 유지',
+             '2차관 암모니아도 암모니아 화염으로 점화'],
+        en: ['Designed and built a triple-tube coaxial tangential burner',
+             'A room-temperature, atmospheric-pressure ammonia flame in the center tube ignites propane in the second tube',
+             'The flame holds as the propane flow changes',
+             'The ammonia flame also ignites ammonia fed through the second tube']
+      },
+      media: [
+        [ { video: 'videos/coax-propane.mp4', poster: 'images/coax-propane-poster.jpg', ratio: 256 / 480,
+            cap: { ko: '암모니아 화염으로 프로판 점화', en: 'Ammonia flame igniting propane' } },
+          { video: 'videos/coax-nh3.mp4', poster: 'images/coax-nh3-poster.jpg', ratio: 256 / 480,
+            cap: { ko: '암모니아 화염으로 2차관 암모니아 점화', en: 'Ammonia flame igniting ammonia in the second tube' } } ]
+      ]
     },
+
     {
-      ko: { title: '예열 없는 암모니아 점화', text: '스파크와 파일럿 화염만으로 암모니아를 점화하고 화염을 붙잡아 두는 조건' },
-      en: { title: 'Igniting ammonia without preheating', text: 'Spark and pilot-flame ignition of room-temperature NH₃/air, and keeping the flame anchored' }
+      id: 'pilot',
+      thumb: 'images/thumb-pilot.jpg',
+      tab:   { ko: '암모니아 파일럿 버너', en: 'Ammonia pilot burner' },
+      title: { ko: '상용 파일럿 버너 형태의 암모니아 파일럿 버너', en: 'An ammonia pilot burner in commercial pilot-burner form' },
+      points: {
+        ko: ['AmmoJet™ 특허 구조를 상용 파일럿 버너 형태로 재설계',
+             '암모니아와 공기를 따로 축방향 공급, 노즐 안에서 스월 형성',
+             '상용 스파크 로드로 보조연료·예열 없이 점화',
+             '스파크를 꺼도, 외부 송풍에도 화염 유지'],
+        en: ['Redesigned the AmmoJet™ patented geometry into a commercial pilot-burner form',
+             'Ammonia and air fed separately along the axis, with swirl formed inside the nozzle',
+             'Lights with a commercial spark rod, with no auxiliary fuel or preheating',
+             'The flame holds with the spark off and under external wind']
+      },
+      media: [
+        [ { img: 'images/pilot-burner.jpg', ratio: 290 / 1113, cap: { ko: '완성품', en: 'Finished burner' } },
+          { video: 'videos/pilot-wind.mp4', poster: 'images/pilot-wind-poster.jpg', ratio: 256 / 480,
+            cap: { ko: '점화 후 외부 송풍 시험', en: 'Wind test after ignition' } } ]
+      ]
     },
+
     {
-      ko: { title: 'NOx 생성 경로', text: '연료 속 잔류 암모니아가 늘 때 thermal-NO에서 fuel-NO로 넘어가는 과정 (화학발광 측정, CHEMKIN)' },
-      en: { title: 'Where NOx comes from', text: 'How NO formation shifts from thermal to fuel-bound pathways as residual ammonia rises (chemiluminescence, CHEMKIN)' }
+      id: 'ignition',
+      thumb: 'images/thumb-ignition.jpg',
+      tab:   { ko: '암모니아 점화', en: 'Ammonia ignition' },
+      title: { ko: '방전 조건으로 푼 암모니아 점화 과정', en: 'Ammonia ignition, read through discharge conditions' },
+      points: {
+        ko: ['방전 조건을 바꿀 수 있는 방전 발생기 CFCL-TDG 설계·제작',
+             '고속카메라로 방전과 점화 과정 촬영',
+             '방전마다 생긴 화염핵이 살아남아 합쳐지며 자립 화염으로 성장하는 과정 확인',
+             '점화기 설계 인자 도출: 방전 지속시간, 방전 전류, 방전 사이 휴식 시간'],
+        en: ['Designed and built CFCL-TDG, a discharge generator with adjustable discharge conditions',
+             'Filmed discharges and ignition with a high-speed camera',
+             'Showed how kernels from each discharge survive, merge and grow into a self-sustaining flame',
+             'Identified igniter design factors: discharge duration, discharge current and the rest time between discharges']
+      },
+      media: [
+        [ { img: 'images/tdg-device.jpg', ratio: 1400 / 515,
+            cap: { ko: '직접 만든 방전 발생기 CFCL-TDG', en: 'CFCL-TDG, the discharge generator I built' } } ],
+        [ { img: 'images/tdg-kernels.jpg', ratio: 1250 / 780,
+            cap: { ko: '방전마다 생긴 화염핵이 남아 합쳐지는 과정', en: 'Kernels from successive discharges surviving and merging' } },
+          { video: 'videos/tdg-compare.mp4', poster: 'images/tdg-compare-poster.jpg', ratio: 464 / 480,
+            cap: { ko: '상용 트랜스포머(왼쪽)와 TDG 방전(오른쪽) 비교', en: 'Commercial transformer (left) vs. TDG discharge (right)' } } ]
+      ]
     },
+
+    {
+      id: 'aog',
+      thumb: 'images/thumb-aog.jpg',
+      tab:   { ko: '100 kW 분해 반응기 버너', en: '100 kW cracker burner' },
+      title: { ko: '100 kW급 암모니아 분해 반응기 버너 설계', en: 'Burner design for a 100 kW-class ammonia cracking reactor' },
+      points: {
+        ko: ['연료전지 잔여 가스(AOG)로 분해 반응기에 열을 공급하는 버너 설계와 도면 작성',
+             '삼중 동축관, 연료·공기 반대 방향 스월 구조',
+             'CFD 담당자와 회의하며 해석 결과를 설계에 반영해 다시 설계하는 과정 반복',
+             '최종 설계안으로 협력 업체가 실증용 연소기 제작'],
+        en: ['Designed and drew the burner that heats the cracking reactor with fuel-cell anode off-gas (AOG)',
+             'Triple coaxial tubes, with fuel and air swirling in opposite directions',
+             'Met with the CFD engineer and redesigned around each round of results',
+             'A partner company built the demonstration combustor from my final design']
+      },
+      media: [
+        [ { img: 'images/aog-drawing.jpg', ratio: 1026 / 413,
+            cap: { ko: '제가 설계한 버너 분해도와 분해 반응기 (흐리게 처리)', en: 'My burner drawing and the cracking reactor (blurred)' } } ],
+        [ { img: 'images/aog-cfd.jpg', ratio: 1400 / 505,
+            cap: { ko: '설계안별 온도 분포, 공동 연구자의 CFD 해석', en: 'Temperature fields per design, CFD by a co-researcher' } } ],
+        [ { img: 'images/aog-demo.jpg', ratio: 1400 / 1050,
+            cap: { ko: '제 설계안으로 협력 업체가 제작한 실증용 연소기', en: 'Demonstration combustor built by a partner company from my design' } } ]
+      ]
+    },
+
+    {
+      id: 'ncc',
+      thumb: 'images/thumb-ncc.jpg',
+      tab:   { ko: 'NCC 수소·암모니아 버너', en: 'NCC H₂/NH₃ burners' },
+      title: { ko: '무탄소 연료 NCC 공정을 위한 수소·암모니아 버너', en: 'Hydrogen and ammonia burners for carbon-free naphtha cracking' },
+      project: 'Development of Innovative Process Technology for Naphtha Cracking Center Using Carbon-Free Fuels',
+      sections: [
+        {
+          heading: { ko: '벽면 화염 버너 (Wall-fired burner)', en: 'Wall-fired burner' },
+          points: {
+            ko: ['곡면을 따라 화염이 벽에 붙는 벽면 화염 버너 설계·제작',
+                 '암모니아 화염으로 수소 화염을 점화하는 시퀀스 확립',
+                 '3중 동축관으로 암모니아를 나눠 넣어 NOx를 줄이는 운전 조건 도출',
+                 '벽면 버너와 Hearth 버너를 함께 운전하는 고온 평가 장치 구축'],
+            en: ['Designed and built a wall-fired burner whose flame attaches to and follows a curved wall',
+                 'Established a sequence in which an ammonia flame lights the hydrogen flame',
+                 'Found operating conditions that cut NOx by splitting ammonia across triple coaxial tubes',
+                 'Built a high-temperature rig that runs the wall-fired and hearth burners together']
+          },
+          media: [
+            [ { img: 'images/ncc-flames.jpg', ratio: 1154 / 589,
+                cap: { ko: '암모니아 비율에 따른 화염: 실제 모습, 310 nm 화학발광, 열화상', en: 'Flames across ammonia fractions: direct view, 310 nm chemiluminescence, IR' } } ]
+          ]
+        },
+        {
+          show: false,   // Hearth 버너 내용을 채우고 true로 바꾸면 보여요
+          heading: { ko: 'Hearth 버너', en: 'Hearth burner' },
+          points: {
+            ko: ['[내용 1]', '[내용 2]', '[내용 3]'],
+            en: ['[Point 1]', '[Point 2]', '[Point 3]']
+          },
+          media: [
+            [ { img: 'images/ncc-hearth.jpg', cap: { ko: '[사진 설명]', en: '[Caption]' } } ]
+          ]
+        }
+      ]
+    }
   ],
 
-  /* ---------- 6. 다루는 장비와 도구 ---------- */
-  skills: [
-    {
-      ko: { title: '화염 진단', text: 'UV 카메라(OH*, NH₂* 화학발광), 분광기, 열화상 카메라, 슐리렌, 배출가스 분석기(Testo 350), UV 화염감지기' },
-      en: { title: 'Flame diagnostics', text: 'UV camera (OH*, NH₂* chemiluminescence), spectrometer, IR thermography, Schlieren imaging, exhaust gas analyzer (Testo 350), UV flame detector' }
-    },
-    {
-      ko: { title: '실험 장치·제어', text: 'MFC 가스 공급 라인, LabVIEW·DAQ 제어와 점화 시퀀스, 스파크 점화 장치, P&ID 설계' },
-      en: { title: 'Rigs and control', text: 'MFC gas supply lines, LabVIEW/DAQ control and ignition sequencing, spark ignition hardware, P&ID design' }
-    },
-    {
-      ko: { title: '설계·해석', text: 'Autodesk Inventor, 3D 프린팅, CHEMKIN, MATLAB, Python, Ansys' },
-      en: { title: 'Design and modeling', text: 'Autodesk Inventor, 3D printing, CHEMKIN, MATLAB, Python, Ansys' }
-    },
-  ],
-
-  /* ---------- 7. 논문과 발표 ----------
-     비워 두면 이 섹션은 페이지에 안 보여요.
-     넣을 때는 아래 예시 줄 앞의 // 를 지우고 내용을 바꾸세요. 한 편 = 한 줄. */
-  pubs: [
-    // { title: '논문 제목', meta: 'J. Won, et al., 저널명, 2027' },
-    // { title: '발표 제목', meta: '한국연소학회 춘계학술대회, 2027 (구두 발표)' },
-  ],
-
+  /* ---------------- 장비·셋업 ---------------- */
+  lab: {
+    intro: { ko: '연소 실험을 위해 직접 구축한 셋업과, 다루는 계측 장비입니다.',
+             en: 'Setups I built for combustion experiments, and the instruments I use.' },
+    rigs: [
+      { photo: 'images/rig-ncc.jpg',
+        name: { ko: '고온 연소 평가 장치', en: 'High-temperature combustion rig' },
+        text: { ko: '300 × 300 × 1000 mm 연소실에 관찰 창과 열전대 90개를 달아, 벽면 버너 2대와 Hearth 버너 1대를 함께 운전하며 온도장과 배출가스를 측정합니다.',
+                en: 'A 300 × 300 × 1000 mm chamber with viewing windows and 90 thermocouples. Two wall-fired burners and one hearth burner run together while temperature fields and emissions are measured.' } },
+      { photo: 'images/rig-gt.jpg',
+        name: { ko: '가스터빈 가압 연소 장치', en: 'Pressurized gas-turbine combustion rig' },
+        text: { ko: '가스터빈 조건을 모사해 압력을 높인 상태에서 연소 시험을 합니다. [압력 범위나 용도 한 줄]',
+                en: 'Combustion tests at elevated pressure under simulated gas-turbine conditions. [Pressure range or purpose]' } }
+    ],
+    equipment: [   // photo: '' 이면 동그라미 표시가 대신 나와요. 사진을 올리면 파일 이름을 적어 주세요.
+      { photo: '', name: { ko: '고속카메라', en: 'High-speed camera' },
+        text: { ko: '점화와 화염핵을 초당 수천 장으로 촬영', en: 'Films ignition and flame kernels at thousands of frames per second' } },
+      { photo: '', name: { ko: 'UV 카메라', en: 'UV camera' },
+        text: { ko: 'OH*, NH₂* 화학발광으로 반응 영역 촬영', en: 'Images the reaction zone through OH* and NH₂* chemiluminescence' } },
+      { photo: '', name: { ko: '분광기', en: 'Spectrometer' },
+        text: { ko: '화염 빛을 파장별로 나눠 라디칼 비교', en: 'Splits flame light by wavelength to compare radicals' } },
+      { photo: '', name: { ko: '열화상 카메라', en: 'IR camera' },
+        text: { ko: '버너와 벽면의 온도 분포 측정', en: 'Measures temperature on burners and walls' } },
+      { photo: '', name: { ko: '배출가스 분석기', en: 'Gas analyzer' },
+        text: { ko: 'NO, NO₂, O₂ 농도 측정 (Testo 350)', en: 'Measures NO, NO₂ and O₂ (Testo 350)' } },
+      { photo: '', name: { ko: '가스 공급·제어', en: 'Gas supply and control' },
+        text: { ko: 'MFC, LabVIEW·DAQ로 유량과 점화 순서 제어', en: 'Controls flows and the ignition sequence with MFCs and LabVIEW/DAQ' } }
+    ]
+  }
 };
