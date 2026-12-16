@@ -367,8 +367,8 @@
     if (P.photo) { var im = h('img', { alt: L(P.name) }); im.onerror = function () { im.remove(); }; im.src = P.photo; av.appendChild(im); }
     var mailOk = P.email && P.email.indexOf('[') < 0;
     var pills = [['scholar', 'Google Scholar'], ['orcid', 'ORCID']].map(function (x) {
-      return LK[x[0]] ? h('a', { class: 'pill', href: LK[x[0]], target: '_blank', rel: 'noopener' }, x[1]) : h('span', { class: 'pill off', title: u('offlink') }, x[1]);
-    });
+      return LK[x[0]] ? h('a', { class: 'pill', href: LK[x[0]], target: '_blank', rel: 'noopener' }, x[1]) : null;
+    }).filter(Boolean);
     var profile = h('aside', { class: 'card profile' },
       av,
       h('div', { class: 'pname' }, L(P.name)),
@@ -378,8 +378,8 @@
         h('a', { class: 'labsite', href: P.labSite, target: '_blank', rel: 'noopener' }, u('labsite')),
         h('span', { class: 'labsite-url' }, P.labSite.replace(/^https?:\/\//, '').replace(/\/$/, ''))) : null,
       h('div', null, mailOk ? h('a', { class: 'mail', href: 'mailto:' + P.email }, P.email) : h('span', { class: 'mail' }, P.email)),
-      h('div', { class: 'pills' }, pills),
-      h('button', { class: 'btn', type: 'button', onclick: saveContact }, u('save'))
+      pills.length ? h('div', { class: 'pills' }, pills) : null,
+      P.saveContact ? h('button', { class: 'btn', type: 'button', onclick: saveContact }, u('save')) : null
     );
 
     var edu = h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, u('edu'))),

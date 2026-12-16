@@ -25,8 +25,9 @@ window.SITE = {
     dept:   { ko: '미래에너지융합학과', en: 'Dept. of Future Energy Convergence' },
     lab:    { ko: 'CFCL 연구실', en: 'Carbon-free Combustion Lab (CFCL)' },
     photo: 'images/profile.jpg',
-    email: '[아이디]@seoultech.ac.kr',           // 메일 아이디 정해지면 바꾸기
+    email: 'jmwon@seoultech.ac.kr',
     labSite: 'https://comb.seoultech.ac.kr',
+    saveContact: false,                          // true로 바꾸면 '연락처 저장(vcf)' 버튼이 다시 생겨요
     links: {                                     // 주소를 넣으면 버튼이 켜져요
       scholar: '',                               // 예: 'https://scholar.google.com/citations?user=...'
       orcid: ''                                  // 예: 'https://orcid.org/0000-0000-0000-0000'
